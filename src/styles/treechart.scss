@@ -1,0 +1,172 @@
+/* ================================
+   🌳 TREE CHART FAMILY TREE (SCSS)
+   ================================ */
+
+$line-color: #b0b0b0;
+$line-thickness: 1px;
+$space-v: 50px;
+$male-bg: #d9e8ff;
+$female-bg: #ffe1ef;
+$single-bg: #f0f0f0;
+
+/* ======== Cấu trúc gốc ======== */
+.tree-chart {
+  overflow-x: auto;
+  padding: 30px;
+  min-height: 500px;
+  display: flex;
+  justify-content: center;
+  background: #fafafa;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.tree-roots,
+.group-children {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  text-align: center;
+}
+
+/* ======== Mỗi nhóm ======== */
+.tree-group {
+  position: relative;
+  display: inline-block;
+  padding-top: $space-v;
+  margin: 0 25px;
+
+  /* Đường nối DỌC từ CHA/MẸ xuống CON */
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: $space-v;
+    border-left: $line-thickness solid $line-color;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+}
+
+/* Nhóm gốc không có đường nối dọc */
+.tree-roots > .tree-group:before {
+  border: none;
+}
+
+/* ======== Card nhóm vợ chồng ======== */
+.group-card {
+  position: relative;
+  display: inline-flex;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 4px;
+  z-index: 2;
+}
+
+/* ======== Vợ/Chồng ======== */
+.group-members {
+  display: flex;
+  align-items: center;
+  position: relative;
+  justify-content: center;
+  gap: 6px;
+
+  /* Đường nối NGANG giữa 2 vợ chồng */
+  &:before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 0;
+    border-top: $line-thickness solid $line-color;
+    z-index: 0;
+  }
+
+  /* Ẩn đường nối nếu chỉ có 1 người */
+  &:has(> .member-card:only-child):before {
+    display: none;
+  }
+}
+
+/* ======== Mỗi thành viên ======== */
+.member-card {
+  min-width: 120px;
+  max-width: 160px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+  transition: all 0.2s ease-in-out;
+
+  &.male {
+    background: $male-bg;
+    border-color: darken($male-bg, 15%);
+    color: #1e40af;
+  }
+
+  &.female {
+    background: $female-bg;
+    border-color: darken($female-bg, 15%);
+    color: #9d174d;
+  }
+
+  &.single {
+    background: $single-bg;
+    border-color: #bbb;
+    color: #333;
+  }
+
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  &__name {
+    font-weight: 600;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__year {
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 2px;
+  }
+}
+
+/* ======== Danh sách con ======== */
+.group-children {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-top: 0;
+
+  /* Đường NGANG nối con cái */
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    border-top: $line-thickness solid $line-color;
+    height: 0;
+    z-index: 0;
+  }
+}
+
+/* ======== Trạng thái trống ======== */
+.tree-chart__empty {
+  color: #777;
+  font-size: 1rem;
+  text-align: center;
+  margin-top: 80px;
+}

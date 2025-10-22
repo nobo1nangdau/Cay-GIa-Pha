@@ -1,0 +1,188 @@
+.my-tree {
+  padding: 20px;
+  font-family: "Segoe UI", sans-serif;
+  background: #fafafa;
+  color: #333;
+
+  &__container {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__aside {
+    width: 220px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 12px;
+  }
+
+  &__main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    gap: 20px;
+  }
+
+  &__leftcol {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  &__rightcol {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    overflow-y: auto;
+  }
+
+  &__placeholder {
+    text-align: center;
+    color: #888;
+    margin-top: 50px;
+  }
+
+  .btn {
+    background: #007bff;
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    &--small {
+      padding: 4px 8px;
+      font-size: 0.85rem;
+    }
+    &:hover {
+      background: #0056b3;
+    }
+  }
+}
+
+/* ===============================
+   CÂY GIA PHẢ HIỂN THỊ DẠNG CÂY
+================================= */
+.family-tree {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+  overflow-x: auto;
+}
+
+.tree-node {
+  text-align: center;
+  position: relative;
+  display: inline-block;
+  margin: 10px 20px;
+}
+
+.tree-card {
+  display: inline-block;
+  background: #e6f0ff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid #007bff;
+  min-width: 100px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.tree-card.male {
+  background: #d4ebff;
+  border-color: #2a80ff;
+}
+.tree-card.female {
+  background: #ffe4ec;
+  border-color: #ff4b9a;
+}
+
+.tree-name {
+  font-weight: 600;
+}
+.tree-year {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.tree-children {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  margin-top: 30px;
+}
+
+/* Vẽ đường nối giữa cha và con */
+.tree-children::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: #999;
+  transform: translateX(-50%);
+}
+
+.tree-node::before,
+.tree-node::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  width: 50%;
+  height: 20px;
+  border-top: 2px solid #999;
+}
+
+.tree-node::before {
+  left: -50%;
+  border-right: 2px solid #999;
+}
+
+.tree-node::after {
+  right: -50%;
+  border-left: 2px solid #999;
+}
+
+/* Ẩn nhánh bên ngoài cùng */
+.tree-node:first-child::before {
+  display: none;
+}
+.tree-node:last-child::after {
+  display: none;
+}
+
+/* Giảm độ dày và màu nhạt hơn cho đường nối */
+.tree-node::before,
+.tree-node::after,
+.tree-children::before {
+  border-color: rgba(0,0,0,0.3);
+}
+
+.root-pair-form {
+  .root-pair-form__cols {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .root-pair-form__col {
+    flex: 1;
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    h4 { margin: 0 0 8px 0; }
+    label { display:block; font-size:13px; margin-top:8px; color:#444; }
+    input { width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; }
+  }
+
+  &__actions {
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+  }
+}
+.btn--secondary { background:#6c757d; color:#fff; }

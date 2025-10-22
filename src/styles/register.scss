@@ -1,0 +1,172 @@
+// ===================================
+// BEM Block: .register-page (Dùng để căn giữa toàn trang)
+// ===================================
+
+.register-page {
+  min-height: calc(100vh - 60px); 
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; // Căn trên nhẹ
+  padding: 40px 20px;
+  background-color: #f0f2f5; 
+}
+
+// ===================================
+// BEM Block: .register (Khối chứa form)
+// ===================================
+
+.register {
+  width: 100%;
+  max-width: 650px; // Lớn hơn trang login vì có nhiều trường
+  padding: 30px 40px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); 
+  text-align: center;
+
+  // Element: register__title
+  &__title {
+      font-size: 2rem;
+      color: #0f1c3f;
+      margin-bottom: 25px;
+      font-weight: 700;
+  }
+
+  // Element: register__section
+  &__section {
+      padding: 15px 0;
+      margin-bottom: 20px;
+      border-bottom: 1px dashed #ddd;
+
+      &:last-of-type {
+          border-bottom: none;
+      }
+  }
+
+  // Element: register__section-title
+  &__section-title {
+      text-align: left;
+      font-size: 1.25rem;
+      color: #1e3a8a; // Xanh trung tính
+      margin-bottom: 15px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #ffcc00; // Gạch chân vàng
+      display: inline-block;
+  }
+
+  // Element: register__group
+  &__group {
+      text-align: left;
+      margin-bottom: 15px;
+
+      label {
+          display: block;
+          font-size: 0.9rem;
+          font-weight: 600;
+          color: #555;
+          margin-bottom: 5px;
+      }
+  }
+
+  // Element: register__input
+  &__input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+      &:focus {
+          border-color: #1e3a8a;
+          outline: none;
+          box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.2);
+      }
+  }
+
+  // Modifier: --checkbox
+  &__group--checkbox {
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+  }
+
+  // Element: register__checkbox
+  &__checkbox {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      accent-color: #1e3a8a; // Màu xanh cho checkbox
+  }
+
+  // Element: register__checkbox-label
+  &__checkbox-label {
+      margin: 0;
+      font-weight: normal !important;
+      font-size: 1rem !important;
+      color: #333 !important;
+      cursor: pointer;
+  }
+
+  // Element: register__button-group
+  &__button-group {
+      display: flex;
+      gap: 20px;
+      margin: 30px 0 20px 0;
+  }
+
+  // Element: register__btn
+  &__btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      // Modifier: --submit (Đăng ký)
+      &--submit {
+          background-color: #ffcc00;
+          color: #0f1c3f;
+
+          &:hover {
+              background-color: #f0b800;
+          }
+      }
+
+      // Modifier: --reset (Reset)
+      &--reset {
+          background-color: #6c757d; // Màu xám cho Reset
+          color: white;
+
+          &:hover {
+              background-color: #5a6268;
+          }
+      }
+  }
+
+  // Element: register__login-prompt
+  &__login-prompt {
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+      font-size: 0.95rem;
+      
+      p {
+          margin: 0;
+          color: #555;
+      }
+  }
+
+  // Element: register__login-link
+  &__login-link {
+      color: #1e3a8a;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+          text-decoration: underline;
+      }
+  }
+}

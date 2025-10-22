@@ -1,0 +1,165 @@
+// ===================================
+// BEM Block: .about
+// ===================================
+
+.about {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px 60px;
+  font-family: Arial, sans-serif;
+  color: #333;
+
+  // Element: about__header
+  &__header {
+      text-align: center;
+      padding: 40px 0;
+      background-color: #f7f9fc; // Nền sáng nhẹ
+      border-radius: 8px;
+      margin-bottom: 40px;
+  }
+
+  // Element: about__title
+  &__title {
+      font-size: 2.5rem;
+      color: #0f1c3f; // Màu chữ xanh đậm
+      margin-bottom: 10px;
+      font-weight: 700;
+  }
+
+  // Element: about__subtitle
+  &__subtitle {
+      font-size: 1.2rem;
+      color: #1e3a8a; // Màu xanh trung tính
+      font-style: italic;
+  }
+
+  // Element: about__section
+  &__section {
+      padding: 30px;
+      border-radius: 8px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+      // Modifier: --mission (Sứ mệnh)
+      &--mission {
+          background-color: #e6f7ff;
+      }
+  }
+
+  // Element: about__section-title
+  &__section-title {
+      font-size: 1.8rem;
+      color: #0f1c3f;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ffcc00; // Đường gạch chân vàng
+      display: inline-block;
+      padding-bottom: 5px;
+  }
+
+  // Element: about__section-text
+  &__section-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+  }
+
+  // ===================================
+  // Features Section
+  // ===================================
+
+  // Element: about__features
+  &__features {
+      margin-bottom: 50px;
+  }
+
+  // Element: about__features-title
+  &__features-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #1e3a8a;
+      margin-bottom: 30px;
+  }
+
+  // Element: about__feature-list
+  &__feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+  }
+
+  // Element: about__feature-item
+  &__feature-item {
+      flex-basis: calc(33.333% - 20px); // 3 cột trên desktop
+      min-width: 250px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+  }
+
+  // Element: about__feature-icon
+  &__feature-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 10px;
+  }
+
+  // Element: about__feature-heading
+  &__feature-heading {
+      font-size: 1.25rem;
+      color: #0f1c3f;
+      margin-bottom: 10px;
+  }
+
+  // Element: about__feature-desc
+  &__feature-desc {
+      color: #666;
+      font-size: 0.95rem;
+  }
+
+  // ===================================
+  // Call to Action (CTA) Section
+  // ===================================
+
+  // Element: about__cta-section
+  &__cta-section {
+      text-align: center;
+      padding: 40px;
+      background-color: #0f1c3f; // Màu nền đậm
+      color: white;
+      border-radius: 8px;
+  }
+
+  // Element: about__cta-text
+  &__cta-text {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      font-weight: 300;
+      color: #c0c0c0;
+  }
+
+  // Element: about__cta-button
+  &__cta-button {
+      display: inline-block;
+      padding: 15px 35px;
+      background-color: #ffcc00; // Màu vàng nổi bật
+      color: #0f1c3f;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+
+      &:hover {
+          background-color: #f0b800;
+          transform: translateY(-2px);
+      }
+  }
+}

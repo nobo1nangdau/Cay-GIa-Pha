@@ -1,0 +1,150 @@
+// ===================================
+// BEM Block: .navbar
+// ===================================
+
+.navbar {
+  background-color: #0f1c3f; // Màu xanh/tím đậm, đồng bộ với nền Trang chủ
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 1000; // Đảm bảo Navbar luôn ở trên cùng
+  height: 60px; // Chiều cao cố định
+  display: flex;
+  align-items: center;
+
+  // Element: navbar__container
+  &__container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+  }
+
+  // Element: navbar__brand
+  &__brand {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffcc00; // Màu vàng nổi bật (Accent Color)
+      text-decoration: none;
+      letter-spacing: 1px;
+  }
+
+  // Element: navbar__menu
+  &__menu {
+      display: none; // Mặc định ẩn trên mobile
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      @media (min-width: 768px) {
+          display: flex;
+          gap: 25px;
+          margin-right: auto; // Đẩy menu sang trái
+          margin-left: 30px;
+      }
+  }
+
+  // Element: navbar__link
+  &__link {
+      color: #c0c0c0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 5px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.3s ease, border-bottom 0.3s ease;
+
+      &:hover,
+      &.active { // Dùng `.active` nếu bạn dùng NavLink
+          color: #fff;
+          border-bottom-color: #ffcc00;
+      }
+  }
+  
+  // Element: navbar__right
+  &__right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+  }
+
+  // Element: navbar__btn
+  &__btn {
+      padding: 8px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+
+      // Default btn (Đăng nhập)
+      background-color: transparent;
+      color: #fff;
+      border: 1px solid #c0c0c0;
+
+      &:hover {
+          border-color: #ffcc00;
+          color: #ffcc00;
+      }
+
+      // Modifier: --primary (Đăng ký)
+      &--primary {
+          background-color: #ffcc00; // Accent color
+          color: #0f1c3f;
+          border: 1px solid #ffcc00;
+
+          &:hover {
+              background-color: #f0b800;
+              color: #0f1c3f;
+          }
+      }
+  }
+
+  // ===================================
+  // Trạng thái Đã Đăng Nhập
+  // ===================================
+
+  // Element: navbar__welcome
+  &__welcome {
+      color: #c0c0c0;
+      font-size: 0.95rem;
+      margin-right: 5px;
+
+      @media (max-width: 767px) {
+          display: none; // Ẩn lời chào nhỏ trên mobile để tiết kiệm không gian
+      }
+  }
+
+  // Element: navbar__username (dùng cho "Cây gia phả của tôi")
+  &__username {
+      color: #ffcc00;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+      
+      &:hover {
+          color: #fff;
+          border-bottom-color: #fff;
+      }
+  }
+
+  // Element: navbar__logout
+  &__logout {
+      background-color: #dc3545; // Màu đỏ cho hành động Đăng xuất
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+          background-color: #c82333;
+      }
+  }
+}

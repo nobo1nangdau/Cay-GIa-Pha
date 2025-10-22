@@ -1,0 +1,166 @@
+// ===================================
+// BEM Block: .home
+// ===================================
+
+.home {
+  padding: 20px;
+  min-height: calc(100vh - 80px); // Giả định header cao 80px
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// ===================================
+// BEM Block: .home__intro (Khi chưa đăng nhập)
+// ===================================
+
+.home__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 1200px;
+  width: 100%;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #0f1c3f, #1e3a8a); // Màu nền tối, hiện đại
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  @media (min-width: 992px) {
+      flex-direction: row;
+      text-align: left;
+      padding: 60px;
+  }
+
+  // Element: home__intro-content
+  &-content {
+      flex: 1;
+      margin-bottom: 30px;
+
+      @media (min-width: 992px) {
+          margin-right: 50px;
+          margin-bottom: 0;
+      }
+  }
+
+  // Element: home__intro-title
+  &-title {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      font-weight: 700;
+      color: #ffcc00; // Màu vàng nổi bật
+  }
+
+  // Element: home__intro-desc
+  &-desc {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      color: #c0c0c0;
+  }
+
+  // Element: home__intro-cta-group
+  &-cta-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      
+      @media (min-width: 992px) {
+          justify-content: flex-start;
+      }
+  }
+
+  // Element: home__intro-cta
+  &-cta {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+
+      // Modifier: --login
+      &--login {
+          background-color: #ffcc00;
+          color: #0f1c3f;
+          border: 2px solid #ffcc00;
+          &:hover {
+              background-color: #f0b800;
+          }
+      }
+
+      // Modifier: --register
+      &--register {
+          background-color: transparent;
+          color: #fff;
+          border: 2px solid #fff;
+          &:hover {
+              background-color: #fff;
+              color: #0f1c3f;
+          }
+      }
+  }
+
+  // Element: home__intro-image (Mockup hình ảnh)
+  &-image {
+      flex-shrink: 0;
+      width: 300px;
+      height: 200px;
+      // Mô phỏng hình ảnh gia đình ngắm sao
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8ASgc2sOWPUa4tBFGzQEZp9d4OrZcFTFXNA&s') no-repeat center center / cover; 
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+
+      @media (min-width: 992px) {
+          width: 450px;
+          height: 300px;
+      }
+  }
+}
+
+
+// ===================================
+// BEM Block: .home__welcome (Khi đã đăng nhập)
+// ===================================
+
+.home__welcome {
+  background-color: #e6f7ff; // Nền xanh nhạt
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  color: #001f4d;
+
+  // Element: home__welcome-message
+  &-message {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #1e3a8a; // Xanh đậm
+  }
+
+  // Element: home__welcome-text
+  &-text {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      color: #333;
+  }
+
+  // Element: home__welcome-cta
+  &-cta {
+      display: inline-block;
+      background-color: #4CAF50; // Xanh lá cây
+      color: white;
+      padding: 12px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+          background-color: #45a049;
+      }
+  }
+}

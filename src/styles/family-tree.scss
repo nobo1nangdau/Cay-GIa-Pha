@@ -1,0 +1,55 @@
+// .family-tree {
+//   display: flex;
+//   height: 100vh;
+
+//   &__sidebar {
+//     width: 220px;
+//     background: #f7f7f7;
+//     padding: 20px;
+//     border-right: 1px solid #ddd;
+
+//     &-button {
+//       @include button-style;
+//       display: block;
+//       width: 100%;
+//       margin-bottom: 10px;
+//     }
+//   }
+
+//   &__content {
+//     flex: 1;
+//     @include flex-center;
+//     flex-direction: column;
+//     background: #fff;
+
+//     &-placeholder {
+//       color: #aaa;
+//       font-style: italic;
+//     }
+//   }
+
+//   &__form {
+//     background: #fff;
+//     padding: 20px;
+//     border-radius: $border-radius;
+//     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+//     width: 300px;
+
+//     &-input {
+//       margin-bottom: 10px;
+//       width: 100%;
+//       padding: 8px;
+//       border: 1px solid #ccc;
+//       border-radius: $border-radius;
+//     }
+
+//     &-actions {
+//       display: flex;
+//       justify-content: space-between;
+
+//       button {
+//         @include button-style;
+//       }
+//     }
+//   }
+// }
